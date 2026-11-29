@@ -18,7 +18,7 @@
   /* オープニング中はヒーローの登場を遅らせる */
   --op: 0s;
 }
-.op-run { --op: 3.5s; }
+.op-run { --op: 3.9s; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 70px); }
 body {
@@ -78,14 +78,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes drawline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---------- opening (TOP・初回のみ) ---------- */
-/* 0.4s キャッチがぼかしからピントが合う（1.8s）→ 1.6s 筆記体 → 3.4s 画面ごとゆっくり溶ける（1.4s）→ 4.8s 終了 */
+/* 0.2s 光 → 0.4s ロゴ（ぼかし→ピント）→ 1.2s 赤い線 → 1.45s コピー1文字ずつ → 2.3s 筆記体 → 2.4s ブランドロゴ → 3.7s 画面ごと溶ける → 5.0s 終了 */
 .opening { display: none; }
-.op-run .opening { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ground); cursor: pointer; animation: opfade 1.4s 3.4s ease forwards; }
-@keyframes opfade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-.opening__catch { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.45; letter-spacing: 0.1em; text-align: center; opacity: 0; filter: blur(10px); animation: opfocus 1.8s 0.4s ease forwards; }
-.opening__catch span { display: block; }
-.opening__script { font-family: var(--script); color: var(--red); font-size: clamp(32px, 3.4vw, 48px); line-height: 1.2; margin-top: 18px; letter-spacing: 0; opacity: 0; filter: blur(8px); transform: rotate(-5deg); animation: opfocus 1.6s 1.6s ease forwards; }
-@keyframes opfocus { to { opacity: 1; filter: blur(0); } }
+.op-run .opening { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ground); overflow: hidden; cursor: pointer; animation: opout 1.3s 3.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes opout { to { opacity: 0; filter: blur(6px); transform: scale(1.03); visibility: hidden; pointer-events: none; } }
+.opening__glow { position: absolute; left: 50%; top: 46%; width: min(760px, 120vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(247, 201, 209, 0.75) 0%, rgba(251, 236, 238, 0.5) 38%, rgba(255, 253, 249, 0) 70%); transform: translate(-50%, -50%) scale(0.6); opacity: 0; animation: opglow 3.6s 0.2s ease-out forwards; }
+@keyframes opglow { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.opening__center { position: relative; display: flex; flex-direction: column; align-items: center; }
+.opening__logo { width: min(380px, 68vw); opacity: 0; filter: blur(12px); transform: scale(1.06); animation: oplogo 1.6s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+@keyframes oplogo { to { opacity: 1; filter: blur(0); transform: none; } }
+.opening__rule { display: block; width: 64px; height: 1px; background: var(--red); margin: 26px 0 20px; transform: scaleX(0); animation: oprule 0.9s 1.2s var(--ease) forwards; }
+@keyframes oprule { to { transform: scaleX(1); } }
+.opening__catch { font-size: clamp(15px, 1.4vw, 19px); letter-spacing: 0.42em; padding-left: 0.42em; line-height: 1.6; white-space: nowrap; }
+.opening__catch span { display: inline-block; opacity: 0; filter: blur(6px); transform: translateY(8px); animation: opchar 0.9s ease forwards; }
+@keyframes opchar { to { opacity: 1; filter: blur(0); transform: none; } }
+.opening__script { font-family: var(--script); color: var(--red); font-size: clamp(30px, 3vw, 42px); line-height: 1.2; margin-top: 14px; letter-spacing: 0; opacity: 0; filter: blur(8px); transform: rotate(-5deg) translateY(6px); animation: opscript 1.4s 2.3s ease forwards; }
+@keyframes opscript { to { opacity: 1; filter: blur(0); transform: rotate(-5deg); } }
+.opening__brands { position: absolute; left: 0; right: 0; bottom: 9vh; display: flex; justify-content: center; align-items: center; gap: clamp(24px, 4vw, 56px); }
+.opening__brands img { width: auto; display: block; opacity: 0; animation: opchar 1s ease forwards; }
+.opening__brands img:nth-child(1) { animation-delay: 2.4s; }
+.opening__brands img:nth-child(2) { animation-delay: 2.55s; }
+.opening__brands img:nth-child(3) { animation-delay: 2.7s; }
 
 /* ---------- header ---------- */
 .header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 20px; padding-left: 3%; background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(8px); height: var(--header-h); transition: box-shadow 0.3s, height 0.3s; }
@@ -673,6 +686,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .footer__brands { gap: 16px 30px; }
   .footer__brands img { transform: scale(0.8); }
   .women { flex-direction: column; text-align: center; }
+  .opening__brands { transform: scale(0.72); gap: 30px; }
+  .opening__catch { letter-spacing: 0.3em; padding-left: 0.3em; }
   .anchors a { padding: 12px 14px; }
 }
 
