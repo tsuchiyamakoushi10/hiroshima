@@ -2,6 +2,7 @@
 import Link from "next/link";
 import SectionHead, { Wave } from "@/components/SectionHead";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
+import Opening from "@/components/Opening";
 import { CountUp } from "@/components/Motion";
 import { PhotoMarquee } from "@/components/Parts";
 import site from "@content/site.json";
@@ -34,6 +35,8 @@ const GALLERY = ["/photos/br-1040.jpg", "/photos/gc-0965.jpg", "/photos/bp-1202.
 export default function Home() {
   return (
     <>
+      <Opening />
+
       {/* ---------- Hero ---------- */}
       <section className="hero">
         <Wave className="hero__wave" style={{ bottom: 0, height: 320 }} />

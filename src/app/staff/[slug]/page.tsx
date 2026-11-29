@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { EntryBand } from "@/components/Parts";
 import { Wave } from "@/components/SectionHead";
 import StaffFace from "@/components/StaffFace";
-import { STAFF, BRAND_LOGO, photoFor } from "@/lib/staff";
+import { STAFF, BRAND_LOGO } from "@/lib/staff";
 
 type Params = Promise<{ slug: string }>;
 
@@ -88,10 +88,9 @@ export default async function Page({ params }: { params: Params }) {
             {x.a.map((line, k) => (
               <p key={k}>{line}</p>
             ))}
-            {i % 2 === 0 && i < s.qa.length - 1 ? <img className="qa__photo rv rv--zoom" src={photoFor(s, i + 1)} alt="" loading="lazy" /> : null}
           </section>
         ))}
-        <p className="note">※ お名前はイニシャルで掲載しています。イラストはイメージで、本文中の写真は{s.brand}の店舗で撮影したものです（ご本人ではありません）。</p>
+        <p className="note">※ お名前はイニシャルで掲載しています。イラストはイメージです。</p>
       </article>
 
       <section className="section container">
