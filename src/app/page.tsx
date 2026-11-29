@@ -10,13 +10,12 @@ import news from "@content/news.json";
 import staff from "@content/staff.json";
 
 const SLIDES: Slide[] = [
-  { src: "/photos/br-1025.jpg", pos: "55% 0%", brand: "サーティワン アイスクリーム", caption: "コーンを手に、いらっしゃいませ。" },
-  { src: "/photos/gc-0906.jpg", pos: "45% 4%", brand: "ゴンチャ", caption: "できたての一杯を、笑顔で。" },
-  { src: "/photos/bp-1263.jpg", pos: "50% 8%", brand: "ビアードパパ", caption: "つくりたてのお店の前で。" },
-  { src: "/photos/br-1165.jpg", pos: "50% 12%", brand: "サーティワン アイスクリーム", caption: "店頭で、今日の段取りを確認。" },
-  { src: "/photos/gc-0954.jpg", pos: "50% 14%", brand: "ゴンチャ", caption: "いつものカウンターに、ふたりで。" },
+  { src: "/photos/br-1025.jpg", pos: "42% 20%", brand: "サーティワン アイスクリーム", caption: "コーンを手に、いらっしゃいませ。", tint: "#f3d9e2" },
+  { src: "/photos/gc-0906.jpg", pos: "40% 20%", brand: "ゴンチャ", caption: "できたての一杯を、笑顔で。", tint: "#f5d8d2" },
+  { src: "/photos/bp-1263.jpg", pos: "45% 25%", brand: "ビアードパパ", caption: "つくりたてのお店の前で。", tint: "#dbe4ef" },
+  { src: "/photos/br-1165.jpg", pos: "52% 25%", brand: "サーティワン アイスクリーム", caption: "店頭で、今日の段取りを確認。", tint: "#e4dff0" },
+  { src: "/photos/gc-0954.jpg", pos: "35% 30%", brand: "ゴンチャ", caption: "いつものカウンターに、ふたりで。", tint: "#f2e3d3" },
 ];
-const SUBS = ["/photos/bp-1195.jpg", "/photos/gc-0933.jpg", "/photos/br-1013.jpg", "/photos/gc-0898.jpg", "/photos/bp-1230.jpg", "/photos/br-1085.jpg"];
 
 const BRANDS = [
   { id: "baskin", name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 64, photo: "/photos/br-1095.jpg", photoAlt: "アイスクリームをすくうスクープ", stores: 33, since: "1989", text: "常時32種類のアイスクリームで、選ぶ楽しさもお届けしています。" },
@@ -66,7 +65,7 @@ export default function Home() {
             </p>
           </div>
           <div className="hero__visual">
-            <HeroSlider slides={SLIDES} subs={SUBS} interval={2800} />
+            <HeroSlider slides={SLIDES} interval={2800} />
           </div>
         </div>
         <div className="hero__ribbon" aria-hidden="true">
