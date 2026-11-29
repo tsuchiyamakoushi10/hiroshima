@@ -4,7 +4,6 @@ import SectionHead, { Wave } from "@/components/SectionHead";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { CountUp } from "@/components/Motion";
 import { PhotoMarquee } from "@/components/Parts";
-import { IceCream, Choux, Tea, Stairs, Book, Shop } from "@/components/Illust";
 import StaffFace from "@/components/StaffFace";
 import site from "@content/site.json";
 import news from "@content/news.json";
@@ -20,15 +19,15 @@ const SLIDES: Slide[] = [
 const SUBS = ["/photos/bp-1195.jpg", "/photos/gc-0933.jpg", "/photos/br-1013.jpg", "/photos/gc-0898.jpg", "/photos/bp-1230.jpg", "/photos/br-1085.jpg"];
 
 const BRANDS = [
-  { id: "baskin", name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 64, photo: "/photos/br-1095.jpg", photoAlt: "アイスクリームをすくうスクープ", stores: 33, since: "1989", text: "常時32種類のアイスクリームで、選ぶ楽しさもお届けしています。", Ill: IceCream },
-  { id: "beardpapa", name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 48, photo: "/photos/bp-1230.jpg", photoAlt: "シュークリームに粉糖をふる手元", stores: 8, since: "2001", text: "「MAKE FOR YOU NOW」。作りたてにこだわっています。", Ill: Choux },
-  { id: "gongcha", name: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 40, photo: "/photos/gc-0898.jpg", photoAlt: "ミルクティーを注いでいるところ", stores: 10, since: "2021", text: "厳選した茶葉と、その日の気分でつくる自分だけの一杯を。", Ill: Tea },
+  { id: "baskin", name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 64, photo: "/photos/br-1095.jpg", photoAlt: "アイスクリームをすくうスクープ", stores: 33, since: "1989", text: "常時32種類のアイスクリームで、選ぶ楽しさもお届けしています。" },
+  { id: "beardpapa", name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 48, photo: "/photos/bp-1230.jpg", photoAlt: "シュークリームに粉糖をふる手元", stores: 8, since: "2001", text: "「MAKE FOR YOU NOW」。作りたてにこだわっています。" },
+  { id: "gongcha", name: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 40, photo: "/photos/gc-0898.jpg", photoAlt: "ミルクティーを注いでいるところ", stores: 10, since: "2021", text: "厳選した茶葉と、その日の気分でつくる自分だけの一杯を。" },
 ];
 
 const WORK = [
-  { no: "01", title: "仕事内容", href: "/recruit#work", photo: "/photos/gc-0894.jpg", alt: "ドリンクをつくるスタッフ", text: "商品づくり、接客、レジ、清掃、在庫の管理。お店を回すために必要なことを、ひととおり覚えていきます。", Ill: Shop },
-  { no: "02", title: "キャリアステップ", href: "/recruit#career", photo: "/photos/br-1156.jpg", alt: "店頭に並ぶ2人のスタッフ", text: "一般社員から副店長、店長、エリアマネージャーへ。お店を「まかされる」立場への道すじがはっきりしています。", Ill: Stairs },
-  { no: "03", title: "教育体制", href: "/recruit#education", photo: "/photos/br-1112.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が未経験者。トレーナー、店長、マネージャーが、ひとつずつ教えます。", Ill: Book },
+  { no: "01", title: "仕事内容", href: "/recruit#work", photo: "/photos/gc-0894.jpg", alt: "ドリンクをつくるスタッフ", text: "商品づくり、接客、レジ、清掃、在庫の管理。お店を回すために必要なことを、ひととおり覚えていきます。" },
+  { no: "02", title: "キャリアステップ", href: "/recruit#career", photo: "/photos/br-1156.jpg", alt: "店頭に並ぶ2人のスタッフ", text: "一般社員から副店長、店長、エリアマネージャーへ。お店を「まかされる」立場への道すじがはっきりしています。" },
+  { no: "03", title: "教育体制", href: "/recruit#education", photo: "/photos/br-1112.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が未経験者。トレーナー、店長、マネージャーが、ひとつずつ教えます。" },
 ];
 
 const GALLERY = ["/photos/br-1040.jpg", "/photos/gc-0965.jpg", "/photos/bp-1202.jpg", "/photos/br-1004.jpg", "/photos/gc-0925.jpg", "/photos/bp-1247.jpg", "/photos/br-1144.jpg", "/photos/gc-0887.jpg", "/photos/bp-1190.jpg", "/photos/br-1082.jpg"];
@@ -168,7 +167,6 @@ export default function Home() {
                 <span className="brand__photo">
                   <img src={b.photo} alt={b.photoAlt} loading="lazy" />
                 </span>
-                <b.Ill className="brand__ill float" />
                 <span className="brand__meta">
                   <span>
                     <span className="en">Since {b.since}</span>
@@ -202,7 +200,6 @@ export default function Home() {
               <span className="wcard__photo">
                 <img src={w.photo} alt={w.alt} loading="lazy" />
               </span>
-              <w.Ill className="wcard__ill" />
               <span className="wcard__title">
                 <span className="script">{w.no}</span>
                 <span>{w.title}</span>

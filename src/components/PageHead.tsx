@@ -37,9 +37,6 @@ export default function PageHead({ en, ja, lead, photos = [], crumbs = [], child
             ))}
           </p>
           <h1 className="ph__ja">{ja}</h1>
-          <svg aria-hidden="true" className="ph__swoosh draw" viewBox="0 0 300 36">
-            <path d="M2 28C90 40 196 28 298 4" stroke="#c91c35" strokeWidth="1.4" fill="none" strokeLinecap="round" pathLength={1} />
-          </svg>
           {lead ? <div className="ph__lead">{lead}</div> : null}
           {children}
         </div>
