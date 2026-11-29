@@ -324,6 +324,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .split--rev .split__sub { right: auto; left: -6%; }
 .split__body p + p { margin-top: 0.6em; }
 
+/* message (about) */
+.msg { display: grid; grid-template-columns: 260px 1fr; gap: 30px 70px; background: #fff; padding: 70px 7%; border-radius: 6px; box-shadow: 0 14px 44px rgba(20, 44, 73, 0.07); position: relative; overflow: hidden; }
+.msg::before { content: "“"; position: absolute; right: 4%; top: -40px; font-family: var(--en); font-size: 260px; line-height: 1; color: var(--pink); pointer-events: none; }
+.msg__en { font-family: var(--en); font-style: italic; font-size: clamp(46px, 5vw, 64px); line-height: 1; }
+.msg__ja { font-size: 13px; letter-spacing: 0.16em; margin-top: 10px; }
+.msg__logo { width: 170px; margin-top: 40px; display: block; }
+.msg__body { position: relative; font-size: 15px; line-height: 2.2; }
+.msg__body p + p { margin-top: 1em; }
+.msg__title { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: 0.12em; line-height: 1.7; margin-bottom: 30px; }
+.msg__sign { margin-top: 40px !important; text-align: right; display: flex; flex-direction: column; align-items: flex-end; font-size: 13px; letter-spacing: 0.12em; }
+.msg__name { font-size: 24px; letter-spacing: 0.3em; margin-top: 4px; }
+
 /* values (about) */
 .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 40px; }
 .value { background: var(--ground); display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 4px; box-shadow: 0 10px 30px rgba(20, 44, 73, 0.06); }
@@ -603,7 +615,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .scrolldown { display: none; }
   .staffband__in { grid-template-columns: 1fr; }
   .staffband__body { grid-column: 1; grid-row: 2; margin: -60px 5% 0; padding: 36px 28px; }
-  .split, .bz, .company__in, .envgrid, .formwrap { grid-template-columns: 1fr; }
+  .split, .bz, .company__in, .envgrid, .formwrap, .msg { grid-template-columns: 1fr; }
+  .msg { padding: 50px 7%; }
+  .msg__logo { display: none; }
   .split--rev .split__media, .bz--rev .bz__photos { order: 0; }
   .split__sub { right: 0; }
   .split--rev .split__sub { left: 0; }
