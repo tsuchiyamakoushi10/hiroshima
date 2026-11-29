@@ -3,7 +3,7 @@ import Link from "next/link";
 import SectionHead, { Wave } from "@/components/SectionHead";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { CountUp } from "@/components/Motion";
-import { PhotoMarquee, TextMarquee } from "@/components/Parts";
+import { PhotoMarquee } from "@/components/Parts";
 import { IceCream, Choux, Tea, Stairs, Book, Shop } from "@/components/Illust";
 import StaffFace from "@/components/StaffFace";
 import site from "@content/site.json";
@@ -151,8 +151,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <TextMarquee />
 
       {/* ---------- Brands ---------- */}
       <section className="brands">

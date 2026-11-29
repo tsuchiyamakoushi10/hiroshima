@@ -200,17 +200,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .facts b { font-weight: 600; }
 
 /* marquees */
-.tm { overflow: hidden; padding: 10px 0 0; }
-.tm__track, .pm__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.tm span { font-family: var(--script); color: var(--red); font-size: clamp(54px, 8vw, 110px); line-height: 1.3; white-space: nowrap; padding-right: 0.6em; display: flex; align-items: center; gap: 0.6em; opacity: 0.85; }
-.tm i { width: 14px; height: 14px; border-radius: 50%; background: var(--pink-2); display: inline-block; }
+.pm__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .pm { overflow: hidden; padding: 30px 0; }
 .pm__track { gap: 18px; animation-duration: 60s; }
 .pm--rev .pm__track { animation-direction: reverse; }
 .pm img { height: 220px; width: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 4px; }
 .pm img:nth-child(odd) { border-radius: 40% 8% 36% 8%; transform: translateY(14px); }
-.pm:hover .pm__track, .tm:hover .tm__track { animation-play-state: paused; }
+.pm:hover .pm__track { animation-play-state: paused; }
 
 /* ---------- brands (TOP) ---------- */
 .brands { position: relative; padding: 70px 0 100px; }
@@ -651,5 +648,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-  .tm__track, .pm__track { animation: none !important; }
+  .pm__track { animation: none !important; }
 }

@@ -39,23 +39,6 @@ export function PhotoMarquee({ photos, reverse = false }: { photos: string[]; re
   );
 }
 
-/** 筆記体の英字が流れる帯 */
-export function TextMarquee({ text = "Make someone smile." }: { text?: string }) {
-  const items = Array.from({ length: 8 });
-  return (
-    <div className="tm" aria-hidden="true">
-      <div className="tm__track">
-        {items.map((_, i) => (
-          <span key={i}>
-            {text}
-            <i />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** 下層ページ最下部の「採用エントリー」帯 */
 export function EntryBand() {
   return (
