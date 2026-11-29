@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# 支給データ原本（大容量のためGit管理外）
+/_raw/
