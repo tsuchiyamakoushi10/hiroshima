@@ -9,7 +9,11 @@
       "salary": "月給270,000円〜",
       "salaryNote": "基本給220,000円＋営業手当50,000円。営業手当は残業・深夜手当として支給（残業のみの場合 約30時間分）。残業がない月も全額支給し、超えた分は別途支給",
       "managerAllowance": "店長手当 2万円〜5万円（店舗による。就任後3か月は50%）",
-      "hours": "開店1時間前〜閉店1時間後の間でシフト制"
+      "hours": "開店1時間前〜閉店1時間後の間でシフト制",
+      "prefs": [
+        "千葉",
+        "埼玉"
+      ]
     },
     {
       "slug": "manager-31-tokyo-gongcha",
@@ -19,7 +23,12 @@
       "salary": "月給300,000円〜",
       "salaryNote": "基本給240,000円＋特別手当10,000円＋営業手当50,000円。営業手当は残業・深夜手当として支給（残業のみの場合 約27時間分）。残業がない月も全額支給し、超えた分は別途支給",
       "managerAllowance": "店長手当 2.5万円〜5.5万円（店舗による。就任後3か月は50%）",
-      "hours": "開店2時間前〜閉店1時間後の間でシフト制"
+      "hours": "開店2時間前〜閉店1時間後の間でシフト制",
+      "prefs": [
+        "東京",
+        "埼玉",
+        "千葉"
+      ]
     },
     {
       "slug": "manager-beardpapa",
@@ -29,7 +38,12 @@
       "salary": "月給270,000円〜",
       "salaryNote": "基本給220,000円＋営業手当50,000円。営業手当は残業・深夜手当として支給（残業のみの場合 約30時間分）。残業がない月も全額支給し、超えた分は別途支給",
       "managerAllowance": "店長手当 2万円〜5万円（店舗による。就任後3か月は50%）",
-      "hours": "開店2時間前〜閉店1時間後の間でシフト制"
+      "hours": "開店2時間前〜閉店1時間後の間でシフト制",
+      "prefs": [
+        "埼玉",
+        "千葉",
+        "茨城"
+      ]
     }
   ],
   "fulltimeCommon": [
@@ -74,7 +88,10 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -83,7 +100,10 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "埼玉"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -92,7 +112,10 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -101,7 +124,10 @@
       "wageHighSchool": 1350,
       "wageTraining": 1280,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "東京"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -110,7 +136,10 @@
       "wageHighSchool": 1300,
       "wageTraining": 1280,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "東京"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -119,7 +148,10 @@
       "wageHighSchool": 1350,
       "wageTraining": 1280,
       "daysPerWeek": 2,
-      "note": "閉店まで勤務できない方は1,350円"
+      "note": "閉店まで勤務できない方は1,350円",
+      "prefs": [
+        "東京"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -128,7 +160,11 @@
       "wageHighSchool": 1230,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉",
+        "埼玉"
+      ]
     },
     {
       "brand": "サーティワン",
@@ -137,7 +173,10 @@
       "wageHighSchool": 1300,
       "wageTraining": 1280,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "東京"
+      ]
     },
     {
       "brand": "ビアードパパ",
@@ -146,7 +185,10 @@
       "wageHighSchool": 1200,
       "wageTraining": 1140,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "茨城"
+      ]
     },
     {
       "brand": "ビアードパパ",
@@ -155,7 +197,10 @@
       "wageHighSchool": 1200,
       "wageTraining": 1140,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "茨城"
+      ]
     },
     {
       "brand": "ビアードパパ",
@@ -164,7 +209,10 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉"
+      ]
     },
     {
       "brand": "ビアードパパ",
@@ -173,7 +221,11 @@
       "wageHighSchool": 1200,
       "wageTraining": 1200,
       "daysPerWeek": 2,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉",
+        "埼玉"
+      ]
     },
     {
       "brand": "ゴンチャ",
@@ -182,7 +234,11 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 3,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉",
+        "埼玉"
+      ]
     },
     {
       "brand": "ゴンチャ",
@@ -191,7 +247,10 @@
       "wageHighSchool": 1300,
       "wageTraining": 1280,
       "daysPerWeek": 3,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "東京"
+      ]
     },
     {
       "brand": "ゴンチャ",
@@ -200,7 +259,10 @@
       "wageHighSchool": 1250,
       "wageTraining": 1200,
       "daysPerWeek": 3,
-      "note": "早朝手当＋200円（6:30〜8:30の勤務）"
+      "note": "早朝手当＋200円（6:30〜8:30の勤務）",
+      "prefs": [
+        "千葉"
+      ]
     },
     {
       "brand": "ゴンチャ",
@@ -209,7 +271,11 @@
       "wageHighSchool": 1230,
       "wageTraining": 1200,
       "daysPerWeek": 3,
-      "note": ""
+      "note": "",
+      "prefs": [
+        "千葉",
+        "埼玉"
+      ]
     }
   ],
   "parttimeCommon": [

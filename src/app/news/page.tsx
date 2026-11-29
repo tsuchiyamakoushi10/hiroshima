@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "お知らせ" };
 export default function Page() {
   return (
     <>
-      <PageHead en="News" ja="お知らせ" />
+      <PageHead en="News" ja="お知らせ" crumbs={[{ label: "お知らせ" }]} />
       <section className="section narrow">
         <table className="table">
           <tbody>

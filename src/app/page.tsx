@@ -1,44 +1,60 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import SectionHead, { Wave } from "@/components/SectionHead";
+import HeroSlider, { type Slide } from "@/components/HeroSlider";
+import { CountUp } from "@/components/Motion";
+import { PhotoMarquee, TextMarquee } from "@/components/Parts";
+import { IceCream, Choux, Tea, Stairs, Book, Shop } from "@/components/Illust";
+import StaffFace from "@/components/StaffFace";
 import site from "@content/site.json";
 import news from "@content/news.json";
 import staff from "@content/staff.json";
 
-const HERO = [
-  { src: "/images/br-smile.jpg", pos: "34% 30%" },
-  { src: "/images/gc-smile.jpg", pos: "42% 30%" },
-  { src: "/images/bp-staff.jpg", pos: "50% 30%" },
-  { src: "/images/gc-serve.jpg", pos: "72% 30%" },
+const SLIDES: Slide[] = [
+  { src: "/photos/br-1025.jpg", pos: "55% 35%", brand: "サーティワン アイスクリーム", caption: "コーンを手に、いらっしゃいませ。" },
+  { src: "/photos/gc-0906.jpg", pos: "45% 35%", brand: "ゴンチャ", caption: "できたての一杯を、笑顔で。" },
+  { src: "/photos/bp-1263.jpg", pos: "50% 30%", brand: "ビアードパパ", caption: "つくりたてのお店の前で。" },
+  { src: "/photos/br-1165.jpg", pos: "50% 40%", brand: "サーティワン アイスクリーム", caption: "店頭で、今日の段取りを確認。" },
+  { src: "/photos/gc-0954.jpg", pos: "50% 45%", brand: "ゴンチャ", caption: "いつものカウンターに、ふたりで。" },
 ];
+const SUBS = ["/photos/bp-1195.jpg", "/photos/gc-0933.jpg", "/photos/br-1013.jpg", "/photos/gc-0898.jpg", "/photos/bp-1230.jpg", "/photos/br-1085.jpg"];
 
 const BRANDS = [
-  { name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 68, alt: "BASKIN ROBBINS サーティワン", photo: "/images/br-ice.jpg", photoAlt: "アイスクリームをすくうスクープ", note: "1989年から。いまは33店舗。" },
-  { name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 50, alt: "beard papa", photo: "/images/bp-sugar.jpg", photoAlt: "シュークリームに粉糖をふる手元", note: "2001年から、いまは8店舗。" },
-  { name: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 42, alt: "Gong cha 貢茶", photo: "/images/gc-pour.jpg", photoAlt: "ミルクティーを注いでいるところ", note: "2021年から、いまは10店舗。" },
+  { id: "baskin", name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 64, photo: "/photos/br-1095.jpg", photoAlt: "アイスクリームをすくうスクープ", stores: 33, since: "1989", text: "常時32種類のアイスクリームで、選ぶ楽しさもお届けしています。", Ill: IceCream },
+  { id: "beardpapa", name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 48, photo: "/photos/bp-1230.jpg", photoAlt: "シュークリームに粉糖をふる手元", stores: 8, since: "2001", text: "「MAKE FOR YOU NOW」。作りたてにこだわっています。", Ill: Choux },
+  { id: "gongcha", name: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 40, photo: "/photos/gc-0898.jpg", photoAlt: "ミルクティーを注いでいるところ", stores: 10, since: "2021", text: "厳選した茶葉と、その日の気分でつくる自分だけの一杯を。", Ill: Tea },
 ];
 
 const WORK = [
-  { no: "01", title: "仕事内容", photo: "/images/gc-make.jpg", alt: "ドリンクをつくるスタッフ", text: "入社後はまず、店舗スタッフとして現場に立ちます。商品づくり、接客、レジ、清掃、在庫の管理。お店を回すために必要なことを、ひととおり覚えていただきます。" },
-  { no: "02", title: "キャリアステップ", photo: "/images/br-two.jpg", alt: "店頭に並ぶ2人のスタッフ", text: "一般社員から、副店長、店長、アシスタントマネージャー、エリアマネージャー、統括マネージャーへ。店舗を「まかされる」立場への道すじが、はっきりしています。" },
-  { no: "03", title: "教育体制", photo: "/images/br-talk.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が、この業界の未経験者です。トレーナー、店長、各マネージャーが教育を担当し、ひとつずつ覚えていただきます。" },
+  { no: "01", title: "仕事内容", href: "/recruit#work", photo: "/photos/gc-0894.jpg", alt: "ドリンクをつくるスタッフ", text: "商品づくり、接客、レジ、清掃、在庫の管理。お店を回すために必要なことを、ひととおり覚えていきます。", Ill: Shop },
+  { no: "02", title: "キャリアステップ", href: "/recruit#career", photo: "/photos/br-1156.jpg", alt: "店頭に並ぶ2人のスタッフ", text: "一般社員から副店長、店長、エリアマネージャーへ。お店を「まかされる」立場への道すじがはっきりしています。", Ill: Stairs },
+  { no: "03", title: "教育体制", href: "/recruit#education", photo: "/photos/br-1112.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が未経験者。トレーナー、店長、マネージャーが、ひとつずつ教えます。", Ill: Book },
 ];
 
+const GALLERY = ["/photos/br-1040.jpg", "/photos/gc-0965.jpg", "/photos/bp-1202.jpg", "/photos/br-1004.jpg", "/photos/gc-0925.jpg", "/photos/bp-1247.jpg", "/photos/br-1144.jpg", "/photos/gc-0887.jpg", "/photos/bp-1190.jpg", "/photos/br-1082.jpg"];
+
 export default function Home() {
-  const latest = news[0];
   const voices = staff.filter((s) => s.top);
   return (
     <>
+      {/* ---------- Hero ---------- */}
       <section className="hero">
-        <Wave style={{ bottom: 0, height: 300 }} />
+        <Wave className="hero__wave" style={{ bottom: 0, height: 320 }} />
         <div className="hero__row">
           <div className="hero__copy">
-            <h1>
-              <span className="nb">笑顔をつくる、</span>
-              <br />
-              仕事。
+            <h1 className="hero__title">
+              <span className="hero__line">
+                <span>笑顔をつくる、</span>
+              </span>
+              <span className="hero__line">
+                <span>仕事。</span>
+              </span>
             </h1>
-            <p className="script hero__script">Make someone smile.</p>
+            <svg aria-hidden="true" className="hero__script" viewBox="0 0 420 90">
+              <text x="6" y="64">
+                Make someone smile.
+              </text>
+            </svg>
             <p className="hero__text">
               アイスも、シューも、お茶も。
               <br />
@@ -48,60 +64,72 @@ export default function Home() {
               <br />
               毎日「おいしい」と「笑顔」を<span className="nb">お届けしています。</span>
             </p>
+            <div className="hero__btns">
+              <Link href="/recruit" className="btn">
+                採用情報を見る →
+              </Link>
+              <Link href="/about" className="more">
+                ヒロシマの想い →
+              </Link>
+            </div>
           </div>
           <div className="hero__visual">
-            <img className="hero__bg" src="/images/br-two.jpg" alt="" />
-            <span aria-hidden="true" className="hero__bokeh" style={{ left: "13%", top: "9%", width: 72, height: 72, opacity: 0.55 }} />
-            <span aria-hidden="true" className="hero__bokeh" style={{ right: "11%", top: "42%", width: 54, height: 54, opacity: 0.6 }} />
-            <div className="hero__slide" role="img" aria-label="3つのブランドで働くスタッフの笑顔">
-              {HERO.map((h) => (
-                <img key={h.src} src={h.src} alt="" style={{ objectPosition: h.pos }} />
-              ))}
-            </div>
+            <HeroSlider slides={SLIDES} subs={SUBS} />
           </div>
         </div>
         <svg aria-hidden="true" className="hero__ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">
-          <path d="M-10 190C210 345 470 200 650 105S895 -15 986 34" fill="none" stroke="#c91c35" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+          <path d="M-10 190C210 345 470 200 650 105S895 -15 986 34" fill="none" stroke="#c91c35" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" pathLength={1} />
         </svg>
         <span aria-hidden="true" className="hero__ball" />
+        <a href="#news" className="scrolldown" aria-label="下へスクロール">
+          <span>Scroll</span>
+        </a>
       </section>
 
-      <div className="newsbar">
+      {/* ---------- News ---------- */}
+      <div className="newsbar" id="news">
         <div className="container newsbar__in">
           <span className="newsbar__label">News</span>
-          <Link href="/news" className="newsbar__item">
-            <span>{latest.date.replace(/-/g, ".")}</span>
-            <span>{latest.category}</span>
-            <span>{latest.title}</span>
-          </Link>
+          <ul className="newsbar__list">
+            {news.slice(0, 3).map((n) => (
+              <li key={n.date + n.title}>
+                <Link href="/news" className="newsbar__item">
+                  <span>{n.date.replace(/-/g, ".")}</span>
+                  <span className="newsbar__cat">{n.category}</span>
+                  <span>{n.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <Link href="/news" className="more">
             一覧を見る →
           </Link>
         </div>
       </div>
 
+      {/* ---------- About ---------- */}
       <section className="container about">
         <div className="about__main">
-          <SectionHead en="About" ja="ヒロシマについて">
+          <SectionHead en="Our Mind" ja="ヒロシマの想い">
             「あの時が一番楽しかった」と、
             <br />
             思ってもらえる会社に。
           </SectionHead>
-          <p style={{ fontSize: 14, maxWidth: 560 }}>
+          <p className="rv" style={{ maxWidth: 560 }}>
             スキルや知識を覚えることも、もちろん大切です。でもわたしたちが最後に目指しているのは、思いやりや気配りといった、どこに行っても通用する人になってもらうこと。いつかこの会社を離れたとしても、「あの経験が役に立った」と思い出してもらえたら。それが一番うれしいことです。
           </p>
-          <p style={{ marginTop: 26 }}>
+          <p className="rv" style={{ marginTop: 26 }}>
             <Link href="/about" className="more">
-              私たちについて →
+              ヒロシマの想いを読む →
             </Link>
           </p>
         </div>
-        <div className="about__side">
+        <div className="about__side rv">
           <div className="figures">
             <div>
               <small>運営店舗数</small>
               <b>
-                {site.stores}
+                <CountUp to={site.stores} />
                 <span>店舗</span>
               </b>
             </div>
@@ -109,12 +137,12 @@ export default function Home() {
             <div>
               <small>スタッフ数</small>
               <b>
-                {site.staff}
+                <CountUp to={site.staff} />
                 <span>名</span>
               </b>
             </div>
           </div>
-          <img className="town" src="/illust/town.png" alt="街並みのイラスト" />
+          <img className="town" src="/illust/town.png" alt="" />
           <div className="facts">
             <p>創業<b>1989年</b></p>
             <p>社員の平均勤続<b>7〜8年</b></p>
@@ -124,6 +152,9 @@ export default function Home() {
         </div>
       </section>
 
+      <TextMarquee />
+
+      {/* ---------- Brands ---------- */}
       <section className="brands">
         <Wave style={{ top: -60, height: 260, transform: "scaleX(-1)", opacity: 0.7 }} />
         <div className="container" style={{ position: "relative" }}>
@@ -131,20 +162,36 @@ export default function Home() {
             3つのブランドを、運営しています。
           </SectionHead>
           <div className="grid3">
-            {BRANDS.map((b) => (
-              <Link key={b.name} href="/business" className="brand">
+            {BRANDS.map((b, i) => (
+              <Link key={b.id} href={`/business#${b.id}`} className="brand rv" style={{ transitionDelay: `${i * 120}ms` }}>
                 <span className="brand__logo">
-                  <img src={b.logo} alt={b.alt} style={{ height: b.logoH }} />
+                  <img src={b.logo} alt={b.name} style={{ height: b.logoH }} />
                 </span>
-                <span className="brand__name">{b.name}</span>
-                <img className="brand__photo" src={b.photo} alt={b.photoAlt} />
-                <span className="brand__note">{b.note}</span>
+                <span className="brand__photo">
+                  <img src={b.photo} alt={b.photoAlt} loading="lazy" />
+                </span>
+                <b.Ill className="brand__ill float" />
+                <span className="brand__meta">
+                  <span>
+                    <span className="en">Since {b.since}</span>
+                  </span>
+                  <span>
+                    <span className="en brand__num">{b.stores}</span>店舗
+                  </span>
+                </span>
+                <span className="brand__note">{b.text}</span>
               </Link>
             ))}
           </div>
+          <p className="center rv" style={{ marginTop: 50 }}>
+            <Link href="/business" className="btn btn--line">
+              事業案内を見る →
+            </Link>
+          </p>
         </div>
       </section>
 
+      {/* ---------- Work ---------- */}
       <section className="container work">
         <SectionHead en="Our Work" ja="ヒロシマの仕事">
           お店をまかされる人に、
@@ -152,28 +199,34 @@ export default function Home() {
           なっていく。
         </SectionHead>
         <div className="grid3">
-          {WORK.map((w) => (
-            <Link key={w.no} href="/recruit" style={{ display: "block" }}>
-              <img className="work__photo" src={w.photo} alt={w.alt} />
-              <p className="work__title">
+          {WORK.map((w, i) => (
+            <Link key={w.no} href={w.href} className="wcard rv" style={{ transitionDelay: `${i * 120}ms` }}>
+              <span className="wcard__photo">
+                <img src={w.photo} alt={w.alt} loading="lazy" />
+              </span>
+              <w.Ill className="wcard__ill" />
+              <span className="wcard__title">
                 <span className="script">{w.no}</span>
                 <span>{w.title}</span>
-              </p>
-              <p className="work__text">{w.text}</p>
+              </span>
+              <span className="wcard__text">{w.text}</span>
             </Link>
           ))}
         </div>
       </section>
 
+      <PhotoMarquee photos={GALLERY} />
+
+      {/* ---------- Staff ---------- */}
       <section className="voice">
         <Wave style={{ bottom: 0, height: 280, opacity: 0.7 }} />
         <div className="container" style={{ position: "relative" }}>
           <SectionHead
-            en="Staff Voice"
-            ja="先輩の声"
+            en="Staff"
+            ja="スタッフ紹介"
             aside={
-              <Link href="/voice" className="more">
-                先輩の声一覧を見る →
+              <Link href="/staff" className="more">
+                スタッフ紹介を見る →
               </Link>
             }
           >
@@ -183,10 +236,10 @@ export default function Home() {
             <span className="nb">先輩たちの想い。</span>
           </SectionHead>
           <div className="voices">
-            {voices.map((s) => (
-              <Link key={s.slug} href={`/voice/${s.slug}`} className="vcard">
+            {voices.map((s, i) => (
+              <Link key={s.slug} href={`/staff/${s.slug}`} className="vcard rv" style={{ transitionDelay: `${i * 100}ms` }}>
                 <span className="vcard__top">
-                  {s.illust ? <img className="vcard__illust" src={s.illust} alt="" /> : <span className="vcard__blank" aria-hidden="true" />}
+                  <StaffFace s={s} />
                   <span>
                     <span className="vcard__name">
                       {s.name.split(" ")[0]}
@@ -206,8 +259,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- Recruit ---------- */}
       <section className="recruit">
-        <img className="recruit__bg" src="/images/gc-two.jpg" alt="" />
+        <img className="recruit__bg" src="/photos/gc-0947.jpg" alt="" loading="lazy" />
         <div className="container" style={{ position: "relative" }}>
           <SectionHead en="Recruit" ja="採用情報">
             「おいしい」「うれしい」「また来たい」。
@@ -215,8 +269,8 @@ export default function Home() {
             その笑顔のそばに、あなたの仕事があります。
           </SectionHead>
           <div className="jobcards">
-            <Link href="/recruit/jobs#fulltime" className="jobcard">
-              <img src="/images/br-serve.jpg" alt="" />
+            <Link href="/recruit?type=fulltime#jobs" className="jobcard rv">
+              <img src="/photos/br-1052.jpg" alt="" loading="lazy" />
               <span>
                 <span className="tag tag--red">正社員</span>
                 <span className="jobcard__title">店長候補</span>
@@ -230,8 +284,8 @@ export default function Home() {
                 </span>
               </span>
             </Link>
-            <Link href="/recruit/jobs#parttime" className="jobcard">
-              <img src="/images/gc-counter.jpg" alt="" />
+            <Link href="/recruit?type=parttime#jobs" className="jobcard rv" style={{ transitionDelay: "120ms" }}>
+              <img src="/photos/gc-0925.jpg" alt="" loading="lazy" />
               <span>
                 <span className="tag tag--navy">アルバイト・パート</span>
                 <span className="jobcard__title">店舗スタッフ</span>
@@ -239,23 +293,19 @@ export default function Home() {
                   <span className="nb">高校生・主婦（夫）歓迎</span>
                 </span>
                 <span className="jobcard__text">
-                  <span className="nb">時給1,250円〜1,400円／</span>
+                  <span className="nb">時給1,230円〜1,400円／</span>
                   <span className="nb">週2日・1日3時間〜</span>
                 </span>
               </span>
             </Link>
           </div>
-          <div className="recruit__cta">
+          <div className="recruit__cta rv">
             <Link href="/recruit" className="btn">
               採用情報を見る →
             </Link>
-            <p className="tel">
-              <span className="nb">採用に関するお問い合わせ</span>
-              <a href={`tel:${site.recruitTel.replace(/-/g, "")}`} className="nb">
-                {site.recruitTel}
-              </a>
-              <span className="nb">（担当：{site.recruitContact}）</span>
-            </p>
+            <Link href="/entry" className="btn btn--red">
+              採用エントリー →
+            </Link>
           </div>
         </div>
       </section>

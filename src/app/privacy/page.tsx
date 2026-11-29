@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "プライバシーポリシー", rob
 export default function Page() {
   return (
     <>
-      <PageHead en="Privacy Policy" ja="プライバシーポリシー" />
+      <PageHead en="Privacy Policy" ja="プライバシーポリシー" crumbs={[{ label: "プライバシーポリシー" }]} />
       <section className="section narrow">
         <p>準備中です。</p>
       </section>
