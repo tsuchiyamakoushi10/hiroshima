@@ -26,7 +26,7 @@ export default function Page() {
 
   return (
     <>
-      <PageHead en="Business" ja="事業案内" crumbs={[{ label: "事業案内" }]} photos={["/photos/br-1013.jpg", "/photos/bp-1230.jpg", "/photos/gc-0933.jpg"]} lead={<Paras text={intro} />} />
+      <PageHead en="Business" ja="事業案内" crumbs={[{ label: "事業案内" }]} photo="/photos/br-1013.jpg" lead={<Paras text={intro} />} />
 
       <AnchorNav
         items={[
@@ -49,10 +49,8 @@ export default function Page() {
           const [name, count] = heading(items).split("｜");
           return (
             <article key={b.id} id={b.id} className={`bz${i % 2 ? " bz--rev" : ""}`}>
-              <div className="bz__photos rv rv--zoom">
-                {b.photos.map((p) => (
-                  <img key={p} src={p} alt="" loading="lazy" />
-                ))}
+              <div className="bz__photo rv rv--zoom">
+                <img src={b.photos[0]} alt="" loading="lazy" />
               </div>
               <div className="bz__body rv">
                 <img className="bz__logo" src={b.logo} alt={name} style={{ height: b.logoH }} />

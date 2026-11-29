@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import SectionHead, { Wave } from "@/components/SectionHead";
-import { AnchorNav, EntryBand, PhotoMarquee, Split } from "@/components/Parts";
+import { AnchorNav, EntryBand, Split } from "@/components/Parts";
 import { CountUp } from "@/components/Motion";
 import { sec, heading, texts, Paras } from "@/lib/pages";
 import company from "@content/company.json";
@@ -29,7 +29,7 @@ export default function Page() {
 
   return (
     <>
-      <PageHead en="Our Mind" ja="ヒロシマの想い" crumbs={[{ label: "ヒロシマの想い" }]} photos={["/photos/br-1025.jpg", "/photos/gc-0906.jpg", "/photos/bp-1263.jpg"]} lead={<Paras text={intro} />} />
+      <PageHead en="Our Mind" ja="ヒロシマの想い" crumbs={[{ label: "ヒロシマの想い" }]} photo="/photos/br-1025.jpg" lead={<Paras text={intro} />} />
 
       <AnchorNav
         items={[
@@ -45,7 +45,7 @@ export default function Page() {
       {/* Mission */}
       <section className="section container" id="mission">
         <SectionHead en="Mission" ja="わたしたちの使命" />
-        <Split photo="/photos/br-1052.jpg" sub="/photos/gc-0933.jpg" alt="カウンター越しにアイスを手渡すスタッフ">
+        <Split photo="/photos/br-1052.jpg" alt="カウンター越しにアイスを手渡すスタッフ">
           <h2 className="catch">{heading(mission)}</h2>
           <Paras text={texts(mission)} />
         </Split>
@@ -54,7 +54,7 @@ export default function Page() {
       {/* Vision */}
       <section className="section container" id="vision">
         <SectionHead en="Vision" ja="目指す姿" />
-        <Split photo="/photos/gc-0947.jpg" sub="/photos/br-1112.jpg" alt="店頭に並ぶゴンチャのスタッフ" reverse>
+        <Split photo="/photos/gc-0947.jpg" alt="店頭に並ぶゴンチャのスタッフ" reverse>
           <h2 className="catch">{heading(vision)}</h2>
           <Paras text={texts(vision)} />
         </Split>
@@ -156,7 +156,6 @@ export default function Page() {
         </div>
       </section>
 
-      <PhotoMarquee photos={["/photos/br-1013.jpg", "/photos/gc-0887.jpg", "/photos/bp-1176.jpg", "/photos/br-1085.jpg", "/photos/gc-0996.jpg", "/photos/bp-1221.jpg", "/photos/br-0979.jpg", "/photos/gc-0970.jpg"]} reverse />
 
       {/* History */}
       <section className="section history" id="history">

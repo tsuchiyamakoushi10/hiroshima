@@ -24,7 +24,7 @@ export default function Page() {
         en="Staff"
         ja="スタッフ紹介"
         crumbs={[{ label: "スタッフ紹介" }]}
-        photos={["/photos/gc-0954.jpg", "/photos/br-1165.jpg"]}
+        photo="/photos/gc-0954.jpg"
         lead={
           <>
             <span className="ph__catch">「好き」が仕事になる。</span>

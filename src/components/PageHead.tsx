@@ -6,15 +6,15 @@ type Props = {
   en: string;
   ja: string;
   lead?: React.ReactNode;
-  /** 右側に重ねる写真（2〜3枚） */
-  photos?: string[];
+  /** 右側の写真（1枚） */
+  photo?: string;
   /** パンくず（トップの次から） */
   crumbs?: { href?: string; label: string }[];
   children?: React.ReactNode;
 };
 
-/** 下層ページの見出し：英字タイトル＋日本語＋リード、右に傾けた写真のコラージュ */
-export default function PageHead({ en, ja, lead, photos = [], crumbs = [], children }: Props) {
+/** 下層ページの見出し：英字タイトル＋日本語＋リード、右に写真1枚 */
+export default function PageHead({ en, ja, lead, photo, crumbs = [], children }: Props) {
   return (
     <section className="ph">
       <Wave style={{ bottom: 0, height: 200, opacity: 0.8 }} />
@@ -43,12 +43,9 @@ export default function PageHead({ en, ja, lead, photos = [], crumbs = [], child
           {lead ? <div className="ph__lead">{lead}</div> : null}
           {children}
         </div>
-        {photos.length ? (
-          <div className={`ph__photos ph__photos--${photos.length}`}>
-            {photos.map((p, i) => (
-              <img key={p} src={p} alt="" style={{ animationDelay: `${200 + i * 160}ms` }} />
-            ))}
-            <span className="ph__ball" aria-hidden="true" />
+        {photo ? (
+          <div className="ph__photo">
+            <img src={photo} alt="" />
           </div>
         ) : null}
       </div>

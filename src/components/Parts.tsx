@@ -76,12 +76,11 @@ export function EntryBand() {
 }
 
 /** 写真＋文章の2カラム（左右を交互に） */
-export function Split({ photo, alt = "", sub, reverse = false, children, id }: { photo: string; alt?: string; sub?: string; reverse?: boolean; children: React.ReactNode; id?: string }) {
+export function Split({ photo, alt = "", reverse = false, children, id }: { photo: string; alt?: string; reverse?: boolean; children: React.ReactNode; id?: string }) {
   return (
     <div className={`split${reverse ? " split--rev" : ""}`} id={id}>
       <div className="split__media rv rv--zoom">
         <img src={photo} alt={alt} loading="lazy" />
-        {sub ? <img className="split__sub" src={sub} alt="" loading="lazy" /> : null}
       </div>
       <div className="split__body rv">{children}</div>
     </div>

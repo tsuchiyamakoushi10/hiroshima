@@ -55,7 +55,7 @@ export default function Page() {
         en="Entry"
         ja="採用エントリー"
         crumbs={[{ href: "/recruit", label: "採用情報" }, { label: "採用エントリー" }]}
-        photos={["/photos/br-1052.jpg", "/photos/gc-0907.jpg"]}
+        photo="/photos/br-1052.jpg"
         lead={
           <>
             <span className="nb">応募するかどうかは、</span>

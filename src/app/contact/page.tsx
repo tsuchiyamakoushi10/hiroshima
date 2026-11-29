@@ -31,7 +31,7 @@ export default function Page() {
         en="Contact"
         ja="お問い合わせ"
         crumbs={[{ label: "お問い合わせ" }]}
-        photos={["/photos/gc-0968.jpg", "/photos/bp-1268.jpg"]}
+        photo="/photos/gc-0968.jpg"
         lead={
           <>
             <span className="nb">出店のご相談、お取引について、</span>

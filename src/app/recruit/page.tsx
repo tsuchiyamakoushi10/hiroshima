@@ -53,7 +53,7 @@ export default function Page() {
         en="Recruit"
         ja="採用情報"
         crumbs={[{ label: "採用情報" }]}
-        photos={["/photos/br-1144.jpg", "/photos/gc-0960.jpg", "/photos/bp-1260.jpg"]}
+        photo="/photos/br-1144.jpg"
         lead={
           <>
             <span className="ph__catch">{heading(intro)}</span>
@@ -120,7 +120,7 @@ export default function Page() {
         <SectionHead en="Work" ja="仕事内容">
           {heading(work)}
         </SectionHead>
-        <Split photo="/photos/gc-0894.jpg" sub="/photos/br-1013.jpg" alt="ドリンクをつくるゴンチャのスタッフ">
+        <Split photo="/photos/gc-0894.jpg" alt="ドリンクをつくるゴンチャのスタッフ">
           <Paras text={texts(work)} />
         </Split>
         <div className="pros">
@@ -157,7 +157,7 @@ export default function Page() {
             <Paras text={texts(career)} />
           </div>
           <div id="education" className="edu">
-            <Split photo="/photos/br-1112.jpg" sub="/photos/bp-1186.jpg" alt="レジの前で先輩に教わるスタッフ" reverse>
+            <Split photo="/photos/br-1112.jpg" alt="レジの前で先輩に教わるスタッフ" reverse>
               <p className="kicker">
                 <span className="en">Education</span> 教育体制
               </p>
