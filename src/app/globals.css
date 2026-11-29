@@ -18,7 +18,7 @@
   /* オープニング中はヒーローの登場を遅らせる */
   --op: 0s;
 }
-.op-run { --op: 2.7s; }
+.op-run { --op: 3.5s; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 70px); }
 body {
@@ -78,19 +78,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes drawline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---------- opening (TOP・初回のみ) ---------- */
-/* 0.15s ロゴ → 0.6s 線 → 1.1s 筆記体 → 1.9s 玉 → 2.3s 幕が上がる → 3.3s 消える */
+/* 0.4s キャッチがぼかしからピントが合う（1.8s）→ 1.6s 筆記体 → 3.4s 画面ごとゆっくり溶ける（1.4s）→ 4.8s 終了 */
 .opening { display: none; }
-.op-run .opening { display: block; position: fixed; inset: 0; z-index: 100; cursor: pointer; animation: ophide 0s 3.3s forwards; }
-@keyframes ophide { to { visibility: hidden; pointer-events: none; } }
-.opening__in { position: absolute; inset: 0; background: var(--ground); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; animation: oplift 0.9s 2.3s cubic-bezier(0.7, 0, 0.2, 1) forwards; z-index: 2; }
-.opening__curtain { position: absolute; inset: 0; background: var(--pink); z-index: 1; animation: oplift 0.9s 2.4s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
-@keyframes oplift { to { transform: translateY(-100%); } }
-.opening__logo { width: min(360px, 64vw); opacity: 0; animation: oplogo 1s 0.15s var(--ease) forwards; position: relative; z-index: 2; margin-top: -6vh; }
-@keyframes oplogo { from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-.opening__line { position: absolute; left: 0; top: 58%; width: 100%; height: 30vh; clip-path: inset(-10% 100% -10% 0); animation: wipe 1.4s 0.6s var(--ease) forwards; }
-.opening__ball { position: absolute; left: 99%; top: calc(58% + 30vh * 0.11); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff6b7f, var(--red) 60%); animation: pop 0.45s 1.9s var(--ease) both; }
-.opening__script { width: min(380px, 70vw); margin-top: 14px; overflow: visible; position: relative; z-index: 2; }
-.opening__script text { font-family: var(--script); font-size: 52px; fill: var(--red); fill-opacity: 0; stroke: var(--red); stroke-width: 0.5; stroke-dasharray: 900; stroke-dashoffset: 900; animation: script 1.3s 1.05s var(--ease) forwards; }
+.op-run .opening { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--ground); cursor: pointer; animation: opfade 1.4s 3.4s ease forwards; }
+@keyframes opfade { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.opening__catch { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.45; letter-spacing: 0.1em; text-align: center; opacity: 0; filter: blur(10px); animation: opfocus 1.8s 0.4s ease forwards; }
+.opening__catch span { display: block; }
+.opening__script { font-family: var(--script); color: var(--red); font-size: clamp(32px, 3.4vw, 48px); line-height: 1.2; margin-top: 18px; letter-spacing: 0; opacity: 0; filter: blur(8px); transform: rotate(-5deg); animation: opfocus 1.6s 1.6s ease forwards; }
+@keyframes opfocus { to { opacity: 1; filter: blur(0); } }
 
 /* ---------- header ---------- */
 .header { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 20px; padding-left: 3%; background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(8px); height: var(--header-h); transition: box-shadow 0.3s, height 0.3s; }
@@ -161,12 +156,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__copy { flex: 1 1 38%; min-width: min(100%, 360px); box-sizing: border-box; padding: 80px 30px 40px 7%; position: relative; z-index: 3; }
 .hero__title { font-size: clamp(38px, 4.8vw, 70px); line-height: 1.35; letter-spacing: 0.08em; }
 .hero__line { display: block; overflow: hidden; padding-bottom: 0.06em; }
-.hero__line > span { display: inline-block; animation: up 1.1s var(--op) var(--ease) both; }
+.hero__line > span { display: inline-block; animation: up 1.6s var(--op) var(--ease) both; }
 .hero__line:nth-child(2) > span { animation-delay: calc(var(--op) + 0.18s); }
 .hero__script { display: block; width: min(420px, 88%); height: auto; transform: rotate(-6deg); transform-origin: left; margin: 10px 0 0 20px; overflow: visible; }
 .hero__script text { font-family: var(--script); font-size: 62px; fill: var(--red); stroke: var(--red); stroke-width: 0.6; stroke-dasharray: 900; stroke-dashoffset: 900; fill-opacity: 0; animation: script 2.6s calc(var(--op) + 0.6s) var(--ease) forwards; }
 @keyframes script { 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-.hero__text { font-size: 14px; line-height: 2.2; margin: 28px 0 0 34px; animation: fadeup 1s calc(var(--op) + 1.1s) var(--ease) both; }
+.hero__text { font-size: 14px; line-height: 2.2; margin: 28px 0 0 34px; animation: fadeup 1.4s calc(var(--op) + 1.1s) var(--ease) both; }
 .hero__visual { flex: 1.5 1 520px; min-width: 0; position: relative; min-height: 640px; }
 .hero__ribbon { position: absolute; left: 0; bottom: 0; width: 100%; height: 240px; z-index: 4; pointer-events: none; }
 .hero__ribbon svg { display: block; width: 100%; height: 100%; }
@@ -181,14 +176,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* hero slider */
 .hs { position: absolute; inset: 0 0 0 0; }
-.hs__main { position: absolute; left: 4%; top: 30px; width: 70%; height: 560px; border-radius: 24% 10% 36% 10% / 16% 10% 28% 10%; overflow: hidden; box-shadow: 0 24px 60px rgba(20, 44, 73, 0.16); transform: rotate(-3deg); background: var(--beige); animation: fadeup 1.2s calc(var(--op) + 0.2s) var(--ease) both; }
+.hs__main { position: absolute; left: 4%; top: 30px; width: 70%; height: 560px; border-radius: 24% 10% 36% 10% / 16% 10% 28% 10%; overflow: hidden; box-shadow: 0 24px 60px rgba(20, 44, 73, 0.16); transform: rotate(-3deg); background: var(--beige); animation: fadeup 1.8s calc(var(--op) + 0.2s) var(--ease) both; }
 .hs__slide { position: absolute; inset: -3%; margin: 0; opacity: 0; transition: opacity 0.8s ease; }
 .hs__slide img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 15%; transform: scale(1.07) rotate(3deg); transition: transform 3.6s linear; }
 .hs__slide.is-on { opacity: 1; }
 .hs__slide.is-on img { transform: scale(1) rotate(3deg); }
 .hs__cap { position: absolute; left: 12%; bottom: 34px; z-index: 2; background: rgba(255, 253, 249, 0.92); padding: 8px 18px; font-size: 12px; line-height: 1.6; transform: rotate(3deg); display: flex; flex-direction: column; }
 .hs__brand { font-size: 11px; color: var(--red); letter-spacing: 0.12em; }
-.hs__sub { position: absolute; width: 30%; aspect-ratio: 1; overflow: hidden; box-shadow: 0 16px 40px rgba(20, 44, 73, 0.14); background: var(--beige); animation: fadeup 1.2s var(--ease) both; }
+.hs__sub { position: absolute; width: 30%; aspect-ratio: 1; overflow: hidden; box-shadow: 0 16px 40px rgba(20, 44, 73, 0.14); background: var(--beige); animation: fadeup 1.8s var(--ease) both; }
 .hs__sub img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 0.8s ease, transform 3.2s ease; }
 .hs__sub img.is-on { opacity: 1; transform: scale(1); }
 .hs__sub--a { right: 3%; top: 0; border-radius: 50% 50% 46% 54% / 56% 44% 56% 44%; animation-delay: calc(var(--op) + 0.5s); }
