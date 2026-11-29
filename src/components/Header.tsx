@@ -27,6 +27,7 @@ export default function Header() {
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
+    <>
     <header className={`header${scrolled ? " is-scrolled" : ""}`}>
       <Link href="/" className="header__brand">
         <img src="/logo.png" alt="HIROSHIMA" />
@@ -50,6 +51,8 @@ export default function Header() {
         <span />
         <em>{open ? "Close" : "Menu"}</em>
       </button>
+    </header>
+    {/* ヘッダーは backdrop-filter で固定配置の基準になってしまうため、メニューはヘッダーの外に置く */}
       <div id="drawer" className={`drawer${open ? " is-open" : ""}`} aria-hidden={!open}>
         <img className="drawer__photo" src="/photos/br-1165.jpg" alt="" />
         <nav className="drawer__nav" aria-label="メニュー">
@@ -67,6 +70,6 @@ export default function Header() {
           </Link>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
