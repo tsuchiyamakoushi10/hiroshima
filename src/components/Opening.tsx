@@ -55,7 +55,7 @@ export default function Opening() {
       </div>
       <div className="opening__brands">
         <img src="/brands/baskin-robbins.png" alt="" style={{ height: 34 }} />
-        <img src="/brands/beard-papa.png" alt="" style={{ height: 26 }} />
+        <img src="/brands/beard-papa.png" alt="" style={{ height: 30 }} />
         <img src="/brands/gong-cha.png" alt="" style={{ height: 22 }} />
       </div>
     </div>

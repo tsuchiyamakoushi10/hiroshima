@@ -19,7 +19,7 @@ const SLIDES: Slide[] = [
 
 const BRANDS = [
   { id: "baskin", name: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 64, photo: "/photos/br-1095.jpg", photoAlt: "アイスクリームをすくうスクープ", stores: 33, since: "1989", text: "常時32種類のアイスクリームで、選ぶ楽しさもお届けしています。" },
-  { id: "beardpapa", name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 48, photo: "/photos/bp-1230.jpg", photoAlt: "シュークリームに粉糖をふる手元", stores: 8, since: "2001", text: "「MAKE FOR YOU NOW」。作りたてにこだわっています。" },
+  { id: "beardpapa", name: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 54, photo: "/photos/bp-1230.jpg", photoAlt: "シュークリームに粉糖をふる手元", stores: 8, since: "2001", text: "「MAKE FOR YOU NOW」。作りたてにこだわっています。" },
   { id: "gongcha", name: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 40, photo: "/photos/gc-0898.jpg", photoAlt: "ミルクティーを注いでいるところ", stores: 10, since: "2021", text: "厳選した茶葉と、その日の気分でつくる自分だけの一杯を。" },
 ];
 

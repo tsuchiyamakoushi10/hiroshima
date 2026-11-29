@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const BRANDS = [
   { id: "baskin", key: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 74, photos: ["/photos/br-1095.jpg", "/photos/br-1040.jpg", "/photos/br-1085.jpg", "/photos/br-0979.jpg"], color: "#f7c9d1" },
-  { id: "beardpapa", key: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 56, photos: ["/photos/bp-1195.jpg", "/photos/bp-1221.jpg", "/photos/bp-1247.jpg", "/photos/bp-1268.jpg"], color: "#f3e0c9" },
+  { id: "beardpapa", key: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 62, photos: ["/photos/bp-1195.jpg", "/photos/bp-1221.jpg", "/photos/bp-1247.jpg", "/photos/bp-1268.jpg"], color: "#f3e0c9" },
   { id: "gongcha", key: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 46, photos: ["/photos/gc-0898.jpg", "/photos/gc-0887.jpg", "/photos/gc-0925.jpg", "/photos/gc-0968.jpg"], color: "#f6d4d4" },
 ];
 

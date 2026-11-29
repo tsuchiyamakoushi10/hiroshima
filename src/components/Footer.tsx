@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__brands">
         <img src="/brands/baskin-robbins.png" alt="サーティワン アイスクリーム" style={{ height: 40 }} />
-        <img src="/brands/beard-papa.png" alt="ビアードパパ" style={{ height: 32 }} />
+        <img src="/brands/beard-papa.png" alt="ビアードパパ" style={{ height: 36 }} />
         <img src="/brands/gong-cha.png" alt="ゴンチャ" style={{ height: 26 }} />
       </div>
       <div className="container footer__in">

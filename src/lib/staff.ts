@@ -13,7 +13,7 @@ export const BRAND_PHOTOS: Record<string, string[]> = {
 export const BRAND_LOGO: Record<string, { src: string; h: number }> = {
   サーティワン: { src: "/brands/baskin-robbins.png", h: 30 },
   ゴンチャ: { src: "/brands/gong-cha.png", h: 20 },
-  ビアードパパ: { src: "/brands/beard-papa.png", h: 24 },
+  ビアードパパ: { src: "/brands/beard-papa.png", h: 28 },
 };
 
 export const photoFor = (s: StaffMember, n = 0) => {
