@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 import SectionHead from "@/components/SectionHead";
 import { AnchorNav, EntryBand } from "@/components/Parts";
 import StaffFace from "@/components/StaffFace";
-import { STAFF, BRAND_LOGO, photoFor } from "@/lib/staff";
+import { STAFF, BRAND_LOGO } from "@/lib/staff";
 
 export const metadata: Metadata = {
   title: "スタッフ紹介",
@@ -42,12 +42,11 @@ export default function Page() {
           <div className="staffgrid">
             {STAFF.filter((s) => g.test(s.employment)).map((s, i) => (
               <Link key={s.slug} href={`/staff/${s.slug}`} className="scard rv" style={{ transitionDelay: `${(i % 4) * 90}ms` }}>
-                <span className="scard__photo">
-                  <img src={photoFor(s)} alt="" loading="lazy" />
-                  <img className="scard__logo" src={BRAND_LOGO[s.brand].src} alt={s.brand} style={{ height: BRAND_LOGO[s.brand].h }} />
+                <span className="scard__top">
+                  <StaffFace s={s} size={150} />
                 </span>
-                <span className="scard__face">
-                  <StaffFace s={s} size={104} />
+                <span className="scard__logo">
+                  <img src={BRAND_LOGO[s.brand].src} alt={s.brand} style={{ height: BRAND_LOGO[s.brand].h * 1.15 }} />
                 </span>
                 <span className="scard__lead">{s.lead}</span>
                 <span className="scard__name">
@@ -67,7 +66,7 @@ export default function Page() {
       ))}
 
       <p className="container note center" style={{ marginBottom: 60 }}>
-        ※ お名前はイニシャルで掲載しています。イラストはイメージで、写真は各ブランドの店舗で撮影したものです（ご本人ではありません）。
+        ※ お名前はイニシャルで掲載しています。イラストはイメージです。
       </p>
 
       <EntryBand />

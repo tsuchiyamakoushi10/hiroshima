@@ -28,7 +28,6 @@ export default async function Page({ params }: { params: Params }) {
   return (
     <>
       <section className="sh">
-        <img className="sh__bg" src={photoFor(s)} alt="" />
         <Wave style={{ bottom: -1, height: 160 }} />
         <div className="container sh__in">
           <nav aria-label="パンくずリスト" className="crumbs">
@@ -92,7 +91,7 @@ export default async function Page({ params }: { params: Params }) {
             {i % 2 === 0 && i < s.qa.length - 1 ? <img className="qa__photo rv rv--zoom" src={photoFor(s, i + 1)} alt="" loading="lazy" /> : null}
           </section>
         ))}
-        <p className="note">※ お名前はイニシャルで掲載しています。イラストはイメージで、写真は{s.brand}の店舗で撮影したものです（ご本人ではありません）。</p>
+        <p className="note">※ お名前はイニシャルで掲載しています。イラストはイメージで、本文中の写真は{s.brand}の店舗で撮影したものです（ご本人ではありません）。</p>
       </article>
 
       <section className="section container">

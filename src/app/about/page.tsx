@@ -11,7 +11,7 @@ import message from "@content/message.json";
 
 export const metadata: Metadata = {
   title: "ヒロシマの想い",
-  description: "代表挨拶と、来た時よりも、楽しい気分で。有限会社ヒロシマが大切にしている使命・目指す姿・4つの価値観と、1989年からの歩みをご紹介します。",
+  description: "来た時よりも、楽しい気分で。有限会社ヒロシマが大切にしている使命・目指す姿・4つの価値観と、1989年からの歩みをご紹介します。代表挨拶も掲載しています。",
 };
 
 const VALUES = [
@@ -33,35 +33,14 @@ export default function Page() {
 
       <AnchorNav
         items={[
-          { id: "message", en: "Message", label: "代表挨拶" },
           { id: "mission", en: "Mission", label: "使命" },
           { id: "vision", en: "Vision", label: "目指す姿" },
           { id: "value", en: "Value", label: "大切にしていること" },
           { id: "numbers", en: "Numbers", label: "数字で見る" },
           { id: "history", en: "History", label: "あゆみ" },
+          { id: "message", en: "Message", label: "代表挨拶" },
         ]}
       />
-
-      {/* Message */}
-      <section className="section container" id="message">
-        <div className="msg rv">
-          <div className="msg__side">
-            <p className="msg__en">Message</p>
-            <p className="msg__ja">代表挨拶</p>
-            <img className="msg__logo" src="/logo.png" alt="" />
-          </div>
-          <div className="msg__body">
-            <h2 className="msg__title">{message.title}</h2>
-            {message.body.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-            <p className="msg__sign">
-              <span>有限会社ヒロシマ　{message.position}</span>
-              <span className="msg__name">{message.name}</span>
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Mission */}
       <section className="section container" id="mission">
@@ -197,6 +176,27 @@ export default function Page() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Message */}
+      <section className="section container" id="message">
+        <div className="msg rv">
+          <div className="msg__side">
+            <p className="msg__en">Message</p>
+            <p className="msg__ja">代表挨拶</p>
+            <img className="msg__logo" src="/logo.png" alt="" />
+          </div>
+          <div className="msg__body">
+            <h2 className="msg__title">{message.title}</h2>
+            {message.body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            <p className="msg__sign">
+              <span>有限会社ヒロシマ　{message.position}</span>
+              <span className="msg__name">{message.name}</span>
+            </p>
+          </div>
         </div>
       </section>
 
