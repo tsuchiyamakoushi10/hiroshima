@@ -4,17 +4,17 @@ import SectionHead, { Wave } from "@/components/SectionHead";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { CountUp } from "@/components/Motion";
 import { PhotoMarquee } from "@/components/Parts";
-import StaffFace from "@/components/StaffFace";
+import { photoFor } from "@/lib/staff";
 import site from "@content/site.json";
 import news from "@content/news.json";
 import staff from "@content/staff.json";
 
 const SLIDES: Slide[] = [
-  { src: "/photos/br-1025.jpg", pos: "55% 35%", brand: "サーティワン アイスクリーム", caption: "コーンを手に、いらっしゃいませ。" },
-  { src: "/photos/gc-0906.jpg", pos: "45% 35%", brand: "ゴンチャ", caption: "できたての一杯を、笑顔で。" },
-  { src: "/photos/bp-1263.jpg", pos: "50% 30%", brand: "ビアードパパ", caption: "つくりたてのお店の前で。" },
-  { src: "/photos/br-1165.jpg", pos: "50% 40%", brand: "サーティワン アイスクリーム", caption: "店頭で、今日の段取りを確認。" },
-  { src: "/photos/gc-0954.jpg", pos: "50% 45%", brand: "ゴンチャ", caption: "いつものカウンターに、ふたりで。" },
+  { src: "/photos/br-1025.jpg", pos: "55% 0%", brand: "サーティワン アイスクリーム", caption: "コーンを手に、いらっしゃいませ。" },
+  { src: "/photos/gc-0906.jpg", pos: "45% 4%", brand: "ゴンチャ", caption: "できたての一杯を、笑顔で。" },
+  { src: "/photos/bp-1263.jpg", pos: "50% 8%", brand: "ビアードパパ", caption: "つくりたてのお店の前で。" },
+  { src: "/photos/br-1165.jpg", pos: "50% 12%", brand: "サーティワン アイスクリーム", caption: "店頭で、今日の段取りを確認。" },
+  { src: "/photos/gc-0954.jpg", pos: "50% 14%", brand: "ゴンチャ", caption: "いつものカウンターに、ふたりで。" },
 ];
 const SUBS = ["/photos/bp-1195.jpg", "/photos/gc-0933.jpg", "/photos/br-1013.jpg", "/photos/gc-0898.jpg", "/photos/bp-1230.jpg", "/photos/br-1085.jpg"];
 
@@ -29,6 +29,14 @@ const WORK = [
   { no: "02", title: "キャリアステップ", href: "/recruit#career", photo: "/photos/br-1156.jpg", alt: "店頭に並ぶ2人のスタッフ", text: "一般社員から副店長、店長、エリアマネージャーへ。お店を「まかされる」立場への道すじがはっきりしています。" },
   { no: "03", title: "教育体制", href: "/recruit#education", photo: "/photos/br-1112.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が未経験者。トレーナー、店長、マネージャーが、ひとつずつ教えます。" },
 ];
+
+/** TOPのスタッフ紹介バナーに使う写真（ご本人ではなく、同じブランドの店舗写真） */
+const TOP_STAFF_PHOTO: Record<string, { src: string; pos: string }> = {
+  okazaki: { src: "/photos/br-1040.jpg", pos: "58% 30%" },
+  enomoto: { src: "/photos/br-1052.jpg", pos: "72% 30%" },
+  ryotani: { src: "/photos/br-1004.jpg", pos: "40% 30%" },
+  tsukamoto: { src: "/photos/gc-0907.jpg", pos: "45% 30%" },
+};
 
 const GALLERY = ["/photos/br-1040.jpg", "/photos/gc-0965.jpg", "/photos/bp-1202.jpg", "/photos/br-1004.jpg", "/photos/gc-0925.jpg", "/photos/bp-1247.jpg", "/photos/br-1144.jpg", "/photos/gc-0887.jpg", "/photos/bp-1190.jpg", "/photos/br-1082.jpg"];
 
@@ -63,17 +71,9 @@ export default function Home() {
               <br />
               毎日「おいしい」と「笑顔」を<span className="nb">お届けしています。</span>
             </p>
-            <div className="hero__btns">
-              <Link href="/recruit" className="btn">
-                採用情報を見る →
-              </Link>
-              <Link href="/about" className="more">
-                ヒロシマの想い →
-              </Link>
-            </div>
           </div>
           <div className="hero__visual">
-            <HeroSlider slides={SLIDES} subs={SUBS} />
+            <HeroSlider slides={SLIDES} subs={SUBS} interval={2800} />
           </div>
         </div>
         <div className="hero__ribbon" aria-hidden="true">
@@ -216,7 +216,7 @@ export default function Home() {
       <PhotoMarquee photos={GALLERY} />
 
       {/* ---------- Staff ---------- */}
-      <section className="voice">
+      <section className="voice voice--banner">
         <Wave style={{ bottom: 0, height: 280, opacity: 0.7 }} />
         <div className="container" style={{ position: "relative" }}>
           <SectionHead
@@ -233,27 +233,27 @@ export default function Home() {
             <span className="nb">ヒロシマで働く、</span>
             <span className="nb">先輩たちの想い。</span>
           </SectionHead>
-          <div className="voices">
-            {voices.map((s, i) => (
-              <Link key={s.slug} href={`/staff/${s.slug}`} className="vcard rv" style={{ transitionDelay: `${i * 100}ms` }}>
-                <span className="vcard__top">
-                  <StaffFace s={s} />
-                  <span>
-                    <span className="vcard__name">
+          <div className="sbanners">
+            {voices.map((s, i) => {
+              const ph = TOP_STAFF_PHOTO[s.slug];
+              return (
+                <Link key={s.slug} href={`/staff/${s.slug}`} className="sbanner rv" style={{ transitionDelay: `${i * 110}ms` }}>
+                  <img src={ph?.src ?? photoFor(s)} alt="" loading="lazy" style={{ objectPosition: ph?.pos ?? "50% 20%" }} />
+                  <span className="sbanner__brand">{s.brand}</span>
+                  <span className="sbanner__body">
+                    <span className="sbanner__lead">{s.lead}</span>
+                    <span className="sbanner__name">
                       {s.name.split(" ")[0]}
                       <small> さん</small>
-                    </span>
-                    <span className="vcard__role">
-                      {s.brand}
-                      <br />
-                      {s.employment.split("／")[0]}
+                      <span className="sbanner__role">{s.employment.split("／")[0]}</span>
                     </span>
                   </span>
-                </span>
-                <span className="vcard__lead">{s.lead}</span>
-              </Link>
-            ))}
+                  <span className="sbanner__arrow" aria-hidden="true">→</span>
+                </Link>
+              );
+            })}
           </div>
+          <p className="note sbanners__note">※ 写真は各ブランドの店舗で撮影したイメージです。</p>
         </div>
       </section>
 
