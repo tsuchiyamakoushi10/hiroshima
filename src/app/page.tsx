@@ -76,10 +76,13 @@ export default function Home() {
             <HeroSlider slides={SLIDES} subs={SUBS} />
           </div>
         </div>
-        <svg aria-hidden="true" className="hero__ribbon" viewBox="0 0 1000 300" preserveAspectRatio="none">
-          <path d="M-10 190C210 345 470 200 650 105S895 -15 986 34" fill="none" stroke="#c91c35" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" pathLength={1} />
-        </svg>
-        <span aria-hidden="true" className="hero__ball" />
+        <div className="hero__ribbon" aria-hidden="true">
+          {/* public/deco/red_ribbon.svg と同じ形。線は伸縮、玉は端点に固定 */}
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <path d="M0 195C210 345 470 200 650 105S895 -15 990 33" fill="none" stroke="#c91c35" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+          </svg>
+          <span className="hero__ball" />
+        </div>
         <a href="#news" className="scrolldown" aria-label="下へスクロール">
           <span>Scroll</span>
         </a>

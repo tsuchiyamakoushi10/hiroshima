@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { Wave } from "./SectionHead";
+import { Wave, Underline } from "./SectionHead";
 
 type Props = {
   en: string;
@@ -29,6 +29,7 @@ export default function PageHead({ en, ja, lead, photos = [], crumbs = [], child
               </span>
             ))}
           </nav>
+          <div className="ph__title">
           <p className="ph__en">
             {en.split("").map((ch, i) => (
               <span key={i} style={{ animationDelay: `${i * 45}ms` }}>
@@ -37,6 +38,8 @@ export default function PageHead({ en, ja, lead, photos = [], crumbs = [], child
             ))}
           </p>
           <h1 className="ph__ja">{ja}</h1>
+            <Underline className="uline--ph" />
+          </div>
           {lead ? <div className="ph__lead">{lead}</div> : null}
           {children}
         </div>
