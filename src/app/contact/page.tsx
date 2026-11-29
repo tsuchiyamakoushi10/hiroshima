@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Form, { type Field } from "@/components/Form";
-import { Shop, Smile, Hands } from "@/components/Illust";
 import site from "@content/site.json";
 
 export const metadata: Metadata = {
@@ -45,7 +44,6 @@ export default function Page() {
       <section className="section container">
         <div className="contactcards">
           <div className="ccard rv">
-            <Shop className="ccard__ill" />
             <h2>出店・お取引のご相談</h2>
             <p>商業施設・ブランド本部の皆さまからのご相談を承ります。</p>
             <p className="ccard__tel">
@@ -56,7 +54,6 @@ export default function Page() {
             </p>
           </div>
           <div className="ccard rv" style={{ transitionDelay: "120ms" }}>
-            <Smile className="ccard__ill" />
             <h2>採用について</h2>
             <p>
               募集内容や働き方のご質問は、担当（{site.recruitContact}）まで。
@@ -69,7 +66,6 @@ export default function Page() {
             </p>
           </div>
           <div className="ccard ccard--red rv" style={{ transitionDelay: "240ms" }}>
-            <Hands className="ccard__ill" />
             <h2>応募する</h2>
             <p>ご応募は採用エントリーのフォームからどうぞ。</p>
             <Link href="/entry" className="btn btn--red">

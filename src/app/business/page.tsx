@@ -4,7 +4,6 @@ import PageHead from "@/components/PageHead";
 import SectionHead from "@/components/SectionHead";
 import { AnchorNav, EntryBand } from "@/components/Parts";
 import StoreList from "@/components/StoreList";
-import { IceCream, Choux, Tea, Shop, Smile } from "@/components/Illust";
 import { sec, heading, texts, Paras } from "@/lib/pages";
 import company from "@content/company.json";
 import stores from "@content/stores.json";
@@ -16,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const BRANDS = [
-  { id: "baskin", key: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 74, Ill: IceCream, photos: ["/photos/br-1095.jpg", "/photos/br-1040.jpg", "/photos/br-1085.jpg", "/photos/br-0979.jpg"], color: "#f7c9d1" },
-  { id: "beardpapa", key: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 56, Ill: Choux, photos: ["/photos/bp-1195.jpg", "/photos/bp-1221.jpg", "/photos/bp-1247.jpg", "/photos/bp-1268.jpg"], color: "#f3e0c9" },
-  { id: "gongcha", key: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 46, Ill: Tea, photos: ["/photos/gc-0898.jpg", "/photos/gc-0887.jpg", "/photos/gc-0925.jpg", "/photos/gc-0968.jpg"], color: "#f6d4d4" },
+  { id: "baskin", key: "サーティワン アイスクリーム", logo: "/brands/baskin-robbins.png", logoH: 74, photos: ["/photos/br-1095.jpg", "/photos/br-1040.jpg", "/photos/br-1085.jpg", "/photos/br-0979.jpg"], color: "#f7c9d1" },
+  { id: "beardpapa", key: "ビアードパパ", logo: "/brands/beard-papa.png", logoH: 56, photos: ["/photos/bp-1195.jpg", "/photos/bp-1221.jpg", "/photos/bp-1247.jpg", "/photos/bp-1268.jpg"], color: "#f3e0c9" },
+  { id: "gongcha", key: "ゴンチャ", logo: "/brands/gong-cha.png", logoH: 46, photos: ["/photos/gc-0898.jpg", "/photos/gc-0887.jpg", "/photos/gc-0925.jpg", "/photos/gc-0968.jpg"], color: "#f6d4d4" },
 ];
 
 export default function Page() {
@@ -56,7 +55,6 @@ export default function Page() {
                 ))}
               </div>
               <div className="bz__body rv">
-                <b.Ill className="bz__ill float" />
                 <img className="bz__logo" src={b.logo} alt={name} style={{ height: b.logoH }} />
                 <h3 className="bz__name">
                   {name}
@@ -97,7 +95,7 @@ export default function Page() {
             </div>
             <div className="fc__box fc__box--us">
               <span className="fc__label fc__label--red">有限会社ヒロシマ</span>
-              <Shop className="fc__ill" />
+              <img className="fc__logo" src="/logo.png" alt="HIROSHIMA" />
               <p>{site.stores}店舗の運営／接客・商品づくり・スタッフの育成</p>
             </div>
             <div className="fc__arrow">
@@ -108,7 +106,6 @@ export default function Page() {
             </div>
             <div className="fc__box">
               <span className="fc__label">お客様</span>
-              <Smile className="fc__ill" />
               <p>来た時よりも、楽しい気分で</p>
             </div>
           </div>

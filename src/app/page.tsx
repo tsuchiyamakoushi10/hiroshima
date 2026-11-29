@@ -4,7 +4,6 @@ import SectionHead, { Wave } from "@/components/SectionHead";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { CountUp } from "@/components/Motion";
 import { PhotoMarquee } from "@/components/Parts";
-import { photoFor } from "@/lib/staff";
 import site from "@content/site.json";
 import news from "@content/news.json";
 import staff from "@content/staff.json";
@@ -30,18 +29,9 @@ const WORK = [
   { no: "03", title: "教育体制", href: "/recruit#education", photo: "/photos/br-1112.jpg", alt: "レジの前で先輩に教わるスタッフ", text: "入社される方の90%以上が未経験者。トレーナー、店長、マネージャーが、ひとつずつ教えます。" },
 ];
 
-/** TOPのスタッフ紹介バナーに使う写真（ご本人ではなく、同じブランドの店舗写真） */
-const TOP_STAFF_PHOTO: Record<string, { src: string; pos: string }> = {
-  okazaki: { src: "/photos/br-1040.jpg", pos: "58% 30%" },
-  enomoto: { src: "/photos/br-1052.jpg", pos: "72% 30%" },
-  ryotani: { src: "/photos/br-1004.jpg", pos: "40% 30%" },
-  tsukamoto: { src: "/photos/gc-0907.jpg", pos: "45% 30%" },
-};
-
 const GALLERY = ["/photos/br-1040.jpg", "/photos/gc-0965.jpg", "/photos/bp-1202.jpg", "/photos/br-1004.jpg", "/photos/gc-0925.jpg", "/photos/bp-1247.jpg", "/photos/br-1144.jpg", "/photos/gc-0887.jpg", "/photos/bp-1190.jpg", "/photos/br-1082.jpg"];
 
 export default function Home() {
-  const voices = staff.filter((s) => s.top);
   return (
     <>
       {/* ---------- Hero ---------- */}
@@ -158,7 +148,7 @@ export default function Home() {
       <section className="brands">
         <Wave style={{ top: -60, height: 260, transform: "scaleX(-1)", opacity: 0.7 }} />
         <div className="container" style={{ position: "relative" }}>
-          <SectionHead en="Our Brands" ja="ブランド紹介">
+          <SectionHead en="Our Brands" ja="ブランド紹介" line>
             3つのブランドを、運営しています。
           </SectionHead>
           <div className="grid3">
@@ -216,52 +206,31 @@ export default function Home() {
       <PhotoMarquee photos={GALLERY} />
 
       {/* ---------- Staff ---------- */}
-      <section className="voice voice--banner">
-        <Wave style={{ bottom: 0, height: 280, opacity: 0.7 }} />
-        <div className="container" style={{ position: "relative" }}>
-          <SectionHead
-            en="Staff"
-            ja="スタッフ紹介"
-            aside={
-              <Link href="/staff" className="more">
-                スタッフ紹介を見る →
-              </Link>
-            }
-          >
-            <span className="nb">「好き」が仕事になる。</span>
-            <br />
-            <span className="nb">ヒロシマで働く、</span>
-            <span className="nb">先輩たちの想い。</span>
-          </SectionHead>
-          <div className="sbanners">
-            {voices.map((s, i) => {
-              const ph = TOP_STAFF_PHOTO[s.slug];
-              return (
-                <Link key={s.slug} href={`/staff/${s.slug}`} className="sbanner rv" style={{ transitionDelay: `${i * 110}ms` }}>
-                  <img src={ph?.src ?? photoFor(s)} alt="" loading="lazy" style={{ objectPosition: ph?.pos ?? "50% 20%" }} />
-                  <span className="sbanner__brand">{s.brand}</span>
-                  <span className="sbanner__body">
-                    <span className="sbanner__lead">{s.lead}</span>
-                    <span className="sbanner__name">
-                      {s.name.split(" ")[0]}
-                      <small> さん</small>
-                      <span className="sbanner__role">{s.employment.split("／")[0]}</span>
-                    </span>
-                  </span>
-                  <span className="sbanner__arrow" aria-hidden="true">→</span>
-                </Link>
-              );
-            })}
+      <section className="container staffband">
+        <div className="staffband__in rv">
+          <img className="staffband__photo" src="/photos/gc-0947.jpg" alt="店頭に並んで笑顔を見せるゴンチャのスタッフ" loading="lazy" />
+          <div className="staffband__body">
+            <p className="staffband__en">Staff</p>
+            <p className="staffband__ja">スタッフ紹介</p>
+            <h2 className="staffband__catch">
+              <span className="nb">「好き」が、</span>
+              <span className="nb">仕事になる。</span>
+            </h2>
+            <p className="staffband__text">
+              サーティワン、ゴンチャで働く社員・アルバイトの{staff.length}人に、働こうと思ったきっかけや、働いてみての感想、お店の人間関係を聞きました。
+            </p>
+            <Link href="/staff" className="btn btn--red">
+              スタッフ紹介を見る →
+            </Link>
           </div>
-          <p className="note sbanners__note">※ 写真は各ブランドの店舗で撮影したイメージです。</p>
         </div>
       </section>
 
       {/* ---------- Recruit ---------- */}
       <section className="recruit">
-        <img className="recruit__bg" src="/photos/gc-0947.jpg" alt="" loading="lazy" />
+        <img className="recruit__bg" src="/photos/bp-1268.jpg" alt="" loading="lazy" />
         <div className="container" style={{ position: "relative" }}>
-          <SectionHead en="Recruit" ja="採用情報">
+          <SectionHead en="Recruit" ja="採用情報" line>
             「おいしい」「うれしい」「また来たい」。
             <br />
             その笑顔のそばに、あなたの仕事があります。

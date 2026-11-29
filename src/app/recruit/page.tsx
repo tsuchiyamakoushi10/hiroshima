@@ -87,7 +87,6 @@ export default function Page() {
         <div className="container">
           <SectionHead en="Philosophy" ja="採用理念" />
           <div className="philo rv">
-            <I.Hands className="philo__ill float" />
             <p className="philo__catch">
               <span className="nb">「好き」な気持ちさえあれば、</span>
               <span className="nb">あとは入ってから覚えられる。</span>
@@ -98,17 +97,17 @@ export default function Page() {
           </div>
           <div className="philo__points">
             <div className="ppoint rv">
-              <I.IceCream className="ppoint__ill" />
+              <span className="script ppoint__no">01</span>
               <h3>ブランドが好きな人</h3>
               <p>サーティワン、ビアードパパ、ゴンチャ。どれでもかまいません。</p>
             </div>
             <div className="ppoint rv" style={{ transitionDelay: "120ms" }}>
-              <I.Team className="ppoint__ill" />
+              <span className="script ppoint__no">02</span>
               <h3>みんなで動ける人</h3>
               <p>得意なことを持ち寄り、苦手なところは誰かがカバーします。</p>
             </div>
             <div className="ppoint rv" style={{ transitionDelay: "240ms" }}>
-              <I.Stairs className="ppoint__ill" />
+              <span className="script ppoint__no">03</span>
               <h3>お店をまかされたい人</h3>
               <p>やってみたいという方には、早い段階で任せられる環境です。</p>
             </div>
@@ -127,14 +126,12 @@ export default function Page() {
         <div className="pros">
           <div className="pros__card pros__card--good rv">
             <p className="pros__label">
-              <I.Smile className="pros__ill" />
               楽しさ
             </p>
             <Paras text={texts(work, "楽しさ")} />
           </div>
           <div className="pros__card rv" style={{ transitionDelay: "120ms" }}>
             <p className="pros__label">
-              <I.Bolt className="pros__ill" />
               大変さ
             </p>
             <Paras text={texts(work, "大変さ")} />

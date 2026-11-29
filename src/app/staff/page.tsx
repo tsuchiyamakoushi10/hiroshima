@@ -51,7 +51,7 @@ export default function Page() {
                 </span>
                 <span className="scard__lead">{s.lead}</span>
                 <span className="scard__name">
-                  {s.name}
+                  {s.initial}
                   <small> さん</small>
                 </span>
                 <span className="scard__role">
@@ -67,7 +67,7 @@ export default function Page() {
       ))}
 
       <p className="container note center" style={{ marginBottom: 60 }}>
-        ※ イラストはイメージです。写真は各ブランドの店舗で撮影したもので、インタビューのご本人ではありません。
+        ※ お名前はイニシャルで掲載しています。イラストはイメージで、写真は各ブランドの店舗で撮影したものです（ご本人ではありません）。
       </p>
 
       <EntryBand />

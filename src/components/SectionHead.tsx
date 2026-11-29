@@ -1,14 +1,14 @@
-type Props = { en: string; ja: string; children?: React.ReactNode; aside?: React.ReactNode; as?: "h1" | "h2"; id?: string };
+type Props = { en: string; ja: string; children?: React.ReactNode; aside?: React.ReactNode; as?: "h1" | "h2"; id?: string; /** 赤い下線を付ける（多用しない。TOPの一部の見出しだけ） */ line?: boolean };
 
-/** 英字見出し＋日本語ラベル＋赤い下線。children はリード文 */
-export default function SectionHead({ en, ja, children, aside, as = "h2", id }: Props) {
+/** 英字見出し＋日本語ラベル（line で赤い下線）。children はリード文 */
+export default function SectionHead({ en, ja, children, aside, as = "h2", id, line = false }: Props) {
   const Lead = as;
   return (
-    <div className="head rv" id={id}>
+    <div className={`head rv${line ? " head--line" : ""}`} id={id}>
       <div>
         <div className="head__en">{en}</div>
         <p className="head__ja">{ja}</p>
-        <Underline />
+        {line ? <Underline /> : null}
       </div>
       {children ? <Lead className="head__lead">{children}</Lead> : null}
       {aside}

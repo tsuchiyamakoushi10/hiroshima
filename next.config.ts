@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/voice", destination: "/staff", permanent: true },
-      { source: "/voice/:slug", destination: "/staff/:slug", permanent: true },
+      { source: "/voice/:slug", destination: "/staff", permanent: true },
       { source: "/company", destination: "/business#company", permanent: true },
       { source: "/recruit/jobs", destination: "/recruit#jobs", permanent: true },
     ];

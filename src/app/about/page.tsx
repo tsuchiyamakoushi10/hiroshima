@@ -4,7 +4,6 @@ import PageHead from "@/components/PageHead";
 import SectionHead, { Wave } from "@/components/SectionHead";
 import { AnchorNav, EntryBand, PhotoMarquee, Split } from "@/components/Parts";
 import { CountUp } from "@/components/Motion";
-import { Team, Rocket, Bolt, Hands, Smile } from "@/components/Illust";
 import { sec, heading, texts, Paras } from "@/lib/pages";
 import company from "@content/company.json";
 import site from "@content/site.json";
@@ -15,10 +14,10 @@ export const metadata: Metadata = {
 };
 
 const VALUES = [
-  { key: "VALUE 01", Ill: Team, photo: "/photos/br-1165.jpg" },
-  { key: "VALUE 02", Ill: Rocket, photo: "/photos/gc-0965.jpg" },
-  { key: "VALUE 03", Ill: Bolt, photo: "/photos/bp-1202.jpg" },
-  { key: "VALUE 04", Ill: Hands, photo: "/photos/br-1004.jpg" },
+  { key: "VALUE 01", photo: "/photos/br-1165.jpg" },
+  { key: "VALUE 02", photo: "/photos/gc-0965.jpg" },
+  { key: "VALUE 03", photo: "/photos/bp-1202.jpg" },
+  { key: "VALUE 04", photo: "/photos/br-1004.jpg" },
 ];
 
 export default function Page() {
@@ -78,7 +77,6 @@ export default function Page() {
                 <article key={v.key} className="value rv" style={{ transitionDelay: `${(i % 2) * 120}ms` }}>
                   <div className="value__media">
                     <img src={v.photo} alt="" loading="lazy" />
-                    <v.Ill className="value__ill float" />
                   </div>
                   <div className="value__body">
                     <p className="value__no">
@@ -148,7 +146,6 @@ export default function Page() {
           </div>
         </div>
         <div className="women rv">
-          <Smile className="women__ill" />
           <p>
             スタッフの<b className="en">約9割</b>が女性です。
             <br />

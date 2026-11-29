@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const s = STAFF.find((x) => x.slug === slug);
-  return s ? { title: `${s.name}（${s.brand}）｜スタッフ紹介`, description: s.lead } : { title: "スタッフ紹介" };
+  return s ? { title: `${s.initial}さん（${s.brand}）｜スタッフ紹介`, description: s.lead } : { title: "スタッフ紹介" };
 }
 
 export default async function Page({ params }: { params: Params }) {
@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: Params }) {
         <Wave style={{ bottom: -1, height: 160 }} />
         <div className="container sh__in">
           <nav aria-label="パンくずリスト" className="crumbs">
-            <Link href="/">トップ</Link> / <Link href="/staff">スタッフ紹介</Link> / <span aria-current="page">{s.name.split(" ")[0]}さん</span>
+            <Link href="/">トップ</Link> / <Link href="/staff">スタッフ紹介</Link> / <span aria-current="page">{s.initial}さん</span>
           </nav>
           <div className="sh__card rv">
             <StaffFace s={s} size={150} />
@@ -40,7 +40,7 @@ export default async function Page({ params }: { params: Params }) {
               <img className="sh__logo" src={BRAND_LOGO[s.brand].src} alt={s.brand} style={{ height: BRAND_LOGO[s.brand].h }} />
               <h1 className="sh__lead">{s.lead}</h1>
               <p className="sh__name">
-                {s.name}
+                {s.initial}
                 <small> さん</small>
               </p>
               <dl className="sh__prof">
@@ -92,7 +92,7 @@ export default async function Page({ params }: { params: Params }) {
             {i % 2 === 0 && i < s.qa.length - 1 ? <img className="qa__photo rv rv--zoom" src={photoFor(s, i + 1)} alt="" loading="lazy" /> : null}
           </section>
         ))}
-        <p className="note">※ イラストはイメージです。写真は{s.brand}の店舗で撮影したもので、ご本人ではありません。</p>
+        <p className="note">※ お名前はイニシャルで掲載しています。イラストはイメージで、写真は{s.brand}の店舗で撮影したものです（ご本人ではありません）。</p>
       </article>
 
       <section className="section container">
@@ -106,7 +106,7 @@ export default async function Page({ params }: { params: Params }) {
                 <StaffFace s={o} size={96} />
                 <span>
                   <span className="vcard__name">
-                    {o.name.split(" ")[0]}
+                    {o.initial}
                     <small> さん</small>
                   </span>
                   <span className="vcard__role">
